@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Маршрут автобуса по дорогам</title>
+  <style>
+    #map { height: 600px; width: 100%; }
+  </style>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css" />
+</head>
+<body>
+  <h2>Автобусный маршрут по дорогам (AITU – EXPO – MEGA Silk Way)</h2>
+  <div id="map"></div>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.min.js"></script>
+
+  <script>
+    const map = L.map('map').setView([51.0900, 71.4150], 15);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Прокладываем маршрут ПО ДОРОГАМ
+    L.Routing.control({
+      waypoints: [
+        L.latLng(51.090544, 71.415331), // AITU
+        L.latLng(51.087530, 71.418930), // Нур Алем / EXPO
+        L.latLng(51.083030, 71.396690)  // MEGA Silk Way
+      ],
+      routeWhileDragging: false,
+      showAlternatives: false,
+      draggableWaypoints: false,
+      addWaypoints: false
+    }).addTo(map);
+  </script>
+</body>
+</html>
+
